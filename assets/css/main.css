@@ -2452,10 +2452,10 @@ input, select, textarea {
 		-webkit-appearance: none;
 		-ms-appearance: none;
 		appearance: none;
-		-moz-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-		-webkit-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-		-ms-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-		transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+		-moz-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.25s ease, box-shadow 0.25s ease;
+		-webkit-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.25s ease, box-shadow 0.25s ease;
+		-ms-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.25s ease, box-shadow 0.25s ease;
+		transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out, transform 0.25s ease, box-shadow 0.25s ease;
 		background-color: transparent;
 		border-radius: 0.35em;
 		border: solid 3px #d9d5c9;
@@ -2479,6 +2479,8 @@ input, select, textarea {
 		.button:hover {
 			border-color: #b98939;
 			color: #b98939 !important;
+			transform: translateY(-4px);
+			box-shadow: 0 10px 24px rgba(17, 79, 82, 0.18);
 		}
 
 		input[type="submit"]:active,
