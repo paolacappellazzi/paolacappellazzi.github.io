@@ -34,7 +34,8 @@ on the homepage. The homepage's education teaser links to `cv.html`, not a separ
   PDF `<embed>`
 - `assets/css/main.css` &mdash; forked Strata stylesheet (accent color, fonts, and the
   `#content-scroll` layout rules are non-stock changes; everything else is unmodified template CSS)
-- `assets/js/`, `assets/webfonts/` &mdash; unmodified Strata template assets
+- `assets/js/`, `assets/webfonts/` &mdash; Strata template assets; custom changes: the `medium` breakpoint in
+  `main.js` (see Layout mechanics), plus `email-obfuscate.js` and `sticky-header.js` (both added, included on every page)
 - `assets/CV.pdf` &mdash; the actual CV file linked from `cv.html`, built from `cv/main.tex`
 - `cv/` &mdash; LaTeX source of the CV synced from Overleaf (`main.tex`, `latexmkrc`, `sync.sh`);
   `make sync-cv` / `make cv` in the root `Makefile` (see Common edits)
@@ -52,9 +53,12 @@ Strata (where the rest of the page just scrolls normally under the fixed sidebar
 `#footer` are wrapped together in a `<div id="content-scroll">` that is itself the scrollable
 element (`height: 100vh; overflow-y: auto; margin-left: 35%`), with `html, body { overflow:
 hidden }` so the page itself never scrolls &mdash; only the right pane does. This only applies
-above the 980px breakpoint; below it, Strata's existing mobile media query stacks the sidebar on
-top and `#content-scroll` reverts to normal block flow (see the `@media screen and (max-width:
-980px)` block in `main.css`). **When adding a page**, wrap its `#main` + `#footer` in
+above the 880px breakpoint (lowered from Strata's 980px so the layout stacks exactly when "Notes" in the
+sidebar nav would wrap onto a second line; "Personal" and "CV" may wrap before that); below it, the stacked-layout media query makes the sidebar a header on
+top (sticky, so only the nav line stays pinned while scrolling, via `sticky-header.js`) and `#content-scroll`
+reverts to normal block flow (see the `@media screen and (max-width: 880px)` block in `main.css`).
+The breakpoint appears in three places that must stay in sync: that CSS block, the `medium` range in
+`assets/js/main.js` (it moves the footer in/out of the sidebar), and `assets/js/sticky-header.js`. **When adding a page**, wrap its `#main` + `#footer` in
 `<div id="content-scroll">…</div>` exactly like the existing pages, or it will render full-width
 under the fixed sidebar instead of scrolling correctly. Also add the new page to the nav `<h5>`
 in the header block on all pages (see Structure above).
