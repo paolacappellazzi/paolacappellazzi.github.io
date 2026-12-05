@@ -43,7 +43,7 @@ on the homepage. The homepage's education teaser links to `cv.html`, not a separ
 
 All five pages share the same `<header id="header">` (avatar/name/subtitle/nav) and
 `<footer id="footer">` blocks &mdash; keep those two blocks in sync across pages if you edit one.
-The nav in the header is `Home — Research — Notes — Personal — CV`.
+The nav in the header is `Home — Research — Notes — Personal — CV`. On each page, the nav link for that page carries `class="current" aria-current="page"` (gold + underlined); the other links are white.
 
 ## Layout mechanics
 

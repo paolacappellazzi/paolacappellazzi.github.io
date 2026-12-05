@@ -115,7 +115,7 @@ input, select, textarea {
 		-webkit-transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
 		-ms-transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
 		transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-		border-bottom: dotted 1px;
+		border-bottom: none;
 		color: #b98939;
 		text-decoration: none;
 	}
@@ -124,6 +124,16 @@ input, select, textarea {
 			border-bottom-color: transparent;
 			color: #b98939 !important;
 			text-decoration: none;
+		}
+
+		/* Inline links in page content: lighter-gold dotted underline, teal text with lighter-teal underline on hover (buttons, cards, sidebar nav and footer icons are excluded) */
+		#main a:not(.button):not(.card) {
+			border-bottom: dotted 1px #dcc18c;
+		}
+
+		#main a:not(.button):not(.card):hover {
+			border-bottom-color: #8cbcbd;
+			color: #1d7576 !important;
 		}
 
 	strong, b {
@@ -2644,6 +2654,17 @@ input, select, textarea {
 
 		#header h2, #header h3, #header h4, #header h5, #header h6 {
 			color: #ffffff;
+		}
+
+		/* Sidebar nav: white links, current page in gold and underlined */
+		#header h5 a {
+			color: #ffffff;
+		}
+
+		#header h5 a.current,
+		#header h5 a.current:hover {
+			color: #b98939 !important;
+			border-bottom: solid 1px #b98939;
 		}
 
 		#header h1 {
