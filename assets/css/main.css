@@ -3418,10 +3418,123 @@ input, select, textarea {
 			border-bottom: solid 1px #d9d5c9;
 		}
 
+	/* CV "at a glance" timeline: dates on the left of a vertical line, entries on the right */
+	ul.timeline {
+		margin: 0 0 2em 0;
+		padding: 0;
+		list-style: none;
+	}
+
+		ul.timeline li {
+			padding-left: 0;
+			display: grid;
+			grid-template-columns: 10em minmax(0, 1fr);
+		}
+
+		.timeline-entry {
+			grid-column: 2;
+			grid-row: 1;
+			padding: 0 0 1.75em 1.75em;
+		}
+
+			.timeline-entry b,
+			.timeline-entry .timeline-inst,
+			.timeline-entry .timeline-advisors {
+				display: block;
+				line-height: 1.5;
+			}
+
+			.timeline-entry b {
+				color: #114f52;
+				font-weight: 600;
+			}
+
+			.timeline-entry .timeline-advisors {
+				color: #7a8280;
+				font-size: 0.9em;
+				margin-top: 0;
+			}
+
+		.timeline-date {
+			grid-column: 1;
+			grid-row: 1;
+			position: relative;
+			border-right: solid 2px #d9d5c9;
+			padding: 0 1.75em 1.75em 0;
+			text-align: right;
+			color: #114f52;
+			font-size: 0.85em;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+
+			.timeline-date:before {
+				content: '';
+				position: absolute;
+				right: -7px;
+				top: 0.4em;
+				width: 12px;
+				height: 12px;
+				border-radius: 50%;
+				background: #b98939;
+			}
+
+		/* last entry: the line stops at its bullet */
+		ul.timeline li:last-child .timeline-date {
+			border-right-color: transparent;
+			background: linear-gradient(#d9d5c9, #d9d5c9) no-repeat right top / 2px calc(0.4em + 6px);
+			background-origin: border-box;
+		}
+
+	/* tighter gap between "At a glance" and "Full CV" on the CV page */
+	#main > section#cv-embed {
+		margin-top: 0.5em;
+		padding-top: 2em;
+	}
+
+		#education ul.timeline {
+			margin-bottom: 0;
+		}
+
+		/* tighter spacing inside the Full CV block */
+		#cv-embed h3 {
+			margin-bottom: 0.5em;
+		}
+
+		#cv-embed p {
+			margin-bottom: 1em;
+		}
+
+		#cv-embed ul.actions {
+			margin-bottom: 1.25em;
+		}
+
 	@media screen and (max-width: 736px) {
 
 		.card-grid {
 			grid-template-columns: 1fr;
+		}
+
+		ul.timeline li {
+			grid-template-columns: 1fr;
+		}
+
+		.timeline-date {
+			grid-column: 1;
+			grid-row: 1;
+			border-right: none;
+			text-align: left;
+			padding: 0 0 0.25em 0;
+		}
+
+			.timeline-date:before {
+				display: none;
+			}
+
+		.timeline-entry {
+			grid-column: 1;
+			grid-row: 2;
+			padding-left: 0;
 		}
 
 	}
