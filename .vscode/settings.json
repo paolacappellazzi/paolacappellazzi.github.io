@@ -1,0 +1,6 @@
+{
+  // CV (cv/main.tex): build into cv/build/ like `make cv`, so the PDF viewer
+  // and SyncTeX (Cmd+Option+J: jump from source to PDF; Cmd+click in PDF: jump back) find it.
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.view.pdf.viewer": "tab"
+}

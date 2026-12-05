@@ -35,7 +35,9 @@ on the homepage. The homepage's education teaser links to `cv.html`, not a separ
 - `assets/css/main.css` &mdash; forked Strata stylesheet (accent color, fonts, and the
   `#content-scroll` layout rules are non-stock changes; everything else is unmodified template CSS)
 - `assets/js/`, `assets/webfonts/` &mdash; unmodified Strata template assets
-- `assets/CV.pdf` &mdash; the actual CV file linked from `cv.html`
+- `assets/CV.pdf` &mdash; the actual CV file linked from `cv.html`, built from `cv/main.tex`
+- `cv/` &mdash; LaTeX source of the CV synced from Overleaf (`main.tex`, `latexmkrc`, `sync.sh`);
+  `make sync-cv` / `make cv` in the root `Makefile` (see Common edits)
 - `images/avatar.svg` &mdash; placeholder avatar (initials) shown in the header on every page
 - `images/bg.jpg` &mdash; Strata's header background image
 
@@ -59,7 +61,15 @@ in the header block on all pages (see Structure above).
 
 ## Common edits
 
-**Update the CV**: replace `assets/CV.pdf` with the new file (same filename), no other changes needed.
+**Update the CV**: the CV is edited in Overleaf; `cv/` holds a synced copy. Download the Overleaf
+project (Menu > Download > Source), then run `make sync-cv` (defaults to the unzipped folder
+`~/Downloads/CV`) or `make sync-cv SRC=~/Downloads/<project>.zip`. `cv/sync.sh` copies the `.tex`
+files with all comments stripped (`\begin{comment}` blocks and whole-line `%` comments, since the
+Overleaf source has private details such as a phone number and home address in comments and this
+repo is public), copies images/classes, warns about anything that looks like a phone number, then
+runs `make cv`. `make cv` builds `cv/main.tex` with `latexmk` into `cv/build/` (gitignored) and
+copies the PDF to `assets/CV.pdf`, which `cv.html` serves. Commit `cv/` and `assets/CV.pdf`. Don't
+hand-edit `cv/main.tex`: the next sync overwrites it.
 
 **Add a real photo**: replace `images/avatar.svg` with a real image (e.g. `images/avatar.jpg`) and
 update the `src` on the `<img>` inside `.image.avatar` in the header block, on all pages.

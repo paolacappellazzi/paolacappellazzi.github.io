@@ -1,0 +1,428 @@
+% Based on the Academic CV LaTeX Template by Dubasi Pavan Kumar (MIT / CC BY 4.0).
+% Synced from Overleaf by cv/sync.sh (comments stripped). Edit in Overleaf, not here.
+
+
+
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+\usepackage{comment}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{footnote}
+\usepackage{pifont}
+\makesavenoteenv{tabular}
+\makesavenoteenv{tabularx}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\definecolor{darkblue}{RGB}{0,0,139}
+\definecolor{mygrey}{RGB}{100,100,100}
+\definecolor{mygold}{HTML}{C9974A} % same accent as the website
+
+\setlength{\multicolsep}{0pt} 
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot[C]{\footnotesize Last updated on \today. References, transcripts and certificates are available upon request.\\[0.3em]\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.5cm, top=1cm, right=1.5cm, bottom=1cm}
+\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+\setlength{\headwidth}{\textwidth} % header/footer as wide as the text, so centred fields are centred on the text block
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mygold,
+    filecolor=mygold,
+    urlcolor=mygold,
+    pdftitle={Curriculum Vitae - Paola Cappellazzi},
+    pdfauthor={Paola Cappellazzi},
+    pdfsubject={Curriculum Vitae},
+    pdfkeywords={CV, theoretical physics},
+}
+
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+\urlstyle{same}
+
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{1mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}} 
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeConference}[4]{
+\vspace{1mm}\item[]
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        {#1} & \footnotesize{#2} \\
+        \text{\small{#3}} &  \footnotesize{#4}\\
+    \end{tabular*}
+    \vspace{-1mm} %tra msc ed elenco puntato
+}
+
+% Optional argument: end date on row 2 (then #4, e.g. a link, moves to row 3)
+\newcommand{\resumeSubheading}[5][]{
+\vspace{1mm}\item[]
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#2} & \footnotesize{#3} \\
+        \text{\small{#4}} & \footnotesize{\ifx\relax#1\relax #5\else #1\fi} \\
+        \ifx\relax#1\relax\else & \footnotesize{#5} \\ \fi
+    \end{tabular*}
+    \vspace{-1mm} %tra msc ed elenco puntato
+}
+
+% Font of the entry title in \resumeEntry: bold \small, the same size as every other title in the CV
+\newcommand{\entrytitlefont}{\bfseries\small}
+% Optional argument: a second date, shown on the row below the first one
+\newcommand{\resumeEntry}[5][]{
+\vspace{1mm}\item[]
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        {\entrytitlefont #2}\hspace{0.6em}{\scriptsize #5} & \footnotesize{#3} \\
+        \text{\small{#4}} & \footnotesize{#1} \\
+    \end{tabular*}
+    \vspace{-1mm}
+}
+
+% Paper entry in INSPIRE-HEP style: numbered [n], then authors, \textit{title}, e-Print (one running
+% citation), with the date on the right.
+% Args: title, date, authors, e-Print
+\newcounter{paper}
+\newcommand{\resumePaper}[4]{
+\stepcounter{paper}
+\vspace{1mm}\item[]
+    \noindent\begin{minipage}[t]{0.04\textwidth}\footnotesize[\thepaper]\end{minipage}%
+    \begin{minipage}[t]{0.79\textwidth}\footnotesize #3, \textit{#1}, #4\end{minipage}%
+    \begin{minipage}[t]{0.15\textwidth}\raggedleft\scriptsize #2\end{minipage}
+    \vspace{-1mm}
+}
+
+% Semibold: the CV font (Palatino) has only regular and bold, so thicken the regular weight a little
+% by also stroking the glyph outlines (pdfTeX text render mode 2). Increase the line width for heavier.
+% pdfTeX/LuaTeX use \pdfliteral; XeTeX (dvipdfmx) needs \special{pdf:literal ...}. Same effect on all engines.
+\newcommand{\pdflit}[1]{\ifdefined\pdfliteral\pdfliteral direct{#1}\else\special{pdf:literal direct #1}\fi}
+\newcommand{\semibold}[1]{\leavevmode\pdflit{2 Tr 0.3 w 1 j 1 J}#1\pdflit{0 Tr}}
+
+% Workshop entry on one line: semibold \small title, \scriptsize location, then the link; date on the right.
+% Optional argument: end date, shown on a second row. Args: title, date, location, link (may be empty)
+\newcommand{\resumeWorkshop}[5][]{
+\item
+    \begin{minipage}[t]{\dimexpr\linewidth-0.13\textwidth\relax}\raggedright {\small\semibold{#2}}\hspace{0.6em}\mbox{\scriptsize #4\hspace{0.5em}#5}\end{minipage}%
+    \begin{minipage}[t]{0.12\textwidth}\raggedleft\footnotesize #3\ifx\relax#1\relax\else\\ #1\fi\end{minipage}
+}
+
+% Talk entry: bold title (row 1), smaller venue line (row 2), dates on the right.
+% Args: title, venue, date (mm.yyyy), optional link text for row 2 on the right (may be empty)
+\newcommand{\resumeTalk}[4]{
+\vspace{1mm}\item[]
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        {\small\semibold{#1}} & \footnotesize{#3} \\
+        \text{\scriptsize{#2}} & \footnotesize{#4} \\
+    \end{tabular*}
+    \vspace{1mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \text{\small #1} & \footnotesize{#2} \\
+        \footnotesize{#3} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-1mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{0.5pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\cdot$}}$}
+\newcommand{\arrowbullet}{{\tiny\ding{228}}} % ➤ (used in the research interests, Academic employment, Education and the conference list)
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\huge$\cdot$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.5mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=5ex,labelsep=2mm,itemsep=0.7mm]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm} %boh
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm} %boh
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+% Uniform gap between sections. Final gap above a heading = (natural gap, which depends on how the previous
+% section ends) + \sectionspace + the per-section argument. Each argument is minus that natural gap, so every
+% gap ends up equal to \sectionspace. If you change what a section ends with (e.g. a different last entry
+% type), re-measure and adjust that section's argument.
+\titlespacing{\section}{0pt}{0pt}{10.8pt plus .2ex} % no built-in space above headings (\sectiongap provides it); same space below as before
+\newlength{\sectionspace}\setlength{\sectionspace}{22pt} % gap above every section heading: change this one number to space all sections
+\newcommand{\sectiongap}[1][0pt]{\par\vspace{\dimexpr\sectionspace+#1\relax}}
+
+\begin{document}
+\headerfontiii
+
+\noindent
+\begin{center}
+  {\fontsize{17}{21}\selectfont Paola Cappellazzi}\hspace{0.5em}\href{https://orcid.org/0009-0004-2886-8917}{\raisebox{0.1ex}{\large\faOrcid}}\\[0.3em]
+  {\small\itshape Curriculum Vitae}\\[0.3em]
+  {\small PhD Student}\\[0.3em]
+  \footnotesize Max Planck Institute for Physics, Boltzmannstraße 8, 85748 Garching bei München, Germany\\[0.2em]
+  \footnotesize \href{mailto:pcappe@mpp.mpg.de}{pcappe@mpp.mpg.de} \quad|\quad \href{https://paolacappellazzi.github.io}{paolacappellazzi.github.io}
+\end{center}
+
+
+
+
+
+
+
+\sectiongap[-9.2pt]
+\section{\small{Current research interests}}
+\vspace{-0.4mm}
+\begin{itemize}[leftmargin=2.5ex,labelsep=1.5mm,itemsep=0.7mm,label={\tiny\ding{228}}]
+\small
+\item \textbf{Scattering amplitudes}: infrared properties and analytic structure, bootstrap methods, multi-loop techniques for Feynman integrals, surfaceology.
+\item \textbf{Theoretical Cosmology}: Effective Field Theory of Large-Scale Structure, biased tracers, cosmological correlators.
+\end{itemize}
+\vspace{1mm}
+
+\renewcommand{\labelitemii}{\arrowbullet} % ➤ for the sub-points (2nd-level lists) in Academic employment and Education
+
+\sectiongap[-14.8pt]
+\section{\small{Academic employment}}
+\vspace{-0.4mm}
+\renewcommand{\entrytitlefont}{\bfseries\small}
+\resumeSubHeadingListStart
+\resumeEntry[-- present]{Max Planck Institute for Physics}{2026}{Doctoral Researcher, QFT Group}{Garching bei München, Germany}
+\resumeItemListStart\footnotesize{
+\item \textbf{Advisors: \href{https://jmhenn.github.io}{Prof. Johannes M. Henn}, \href{https://www.professoren.tum.de/en/tancredi-lorenzo}{Prof. Lorenzo Tancredi}}
+\item PhD candidate at the International Max Planck Research School (\href{https://www.mpp.mpg.de/en/studying-and-working/imprs-phd-studies}{IMPRS}).}
+\resumeItemListEnd
+
+\resumeEntry[-- 07.2026]{Max Planck Institutes for Physics and Astrophysics}{03.2025}{Graduate Researcher, MPP QFT + MPA Computational Structure Formation Groups}{Garching bei München, Germany}
+\resumeItemListStart\footnotesize{
+\item \textbf{Advisors: \href{https://jmhenn.github.io}{Prof. Johannes M. Henn}, \href{https://wwwmpa.mpa-garching.mpg.de/~fabians/}{Dr. Fabian Schmidt }}
+\item Master's thesis on applications of Feynman-integral techniques to observables in the Effective Field Theory of Large-Scale Structure.
+}
+\resumeItemListEnd
+
+%\resumeEntry[-- 09.2023]{Università degli Studi di Trento - Mathematical Physics Group}{03.2023}{Undergraduate Research for Bachelor's Thesis}{Trento, Italy}
+%\resumeItemListStart\footnotesize{
+%\item \textbf{Advisor: \href{https://nicolodrago.wixsite.com/mysite}{Prof. Nicolò Drago}}
+%\item Research on C$^\ast$-algebras, Gelfand--Naimark(--Segal) Theorems, and C$^\ast$-algebraic description of physical systems.}
+%\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\sectiongap[-11.1pt]
+\section{\small{Education}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumeEntry[-- present]
+{Max Planck Institute for Physics}{2026}
+{PhD in Theoretical Physics}{Garching bei München, Germany}
+%\resumeItemListStart
+%\footnotesize{\item Supervised by \href{https://jmhenn.github.io}{Prof. Johannes M. Henn} and \href{https://www.professoren.tum.de/en/tancredi-lorenzo}{Prof. Lorenzo Tancredi}}
+%\resumeItemListEnd
+
+\resumeEntry[-- 07.2026]
+{Ludwig-Maximilians- \& Technische Universität München}{10.2023}
+{Master of Science in Theoretical and Mathematical Physics \footnotesize(\href{https://www.theorie.physik.uni-muenchen.de/TMP/}{TMP}, 1.3 with Distinction)}{Munich, Germany}
+\resumeItemListStart
+\footnotesize{\item Thesis: \textit{Loop Corrections in the Effective Field Theory of Large Scale Structure} %(1.0, High Distinction, 1 paper)
+%\item \textbf{Final Grade: 1.3/1.0 - Passed with distinction}
+\item Student Representative 2024/25}
+\resumeItemListEnd
+
+\resumeEntry[-- 09.2023]
+{Università degli Studi di Trento}{09.2020}
+{Bachelor of Science in Physics \footnotesize(\href{https://corsi.unitn.it/it/fisica-laurea}{L-30 R}, 110/110 cum laude)}{Trento, Italy}
+\resumeItemListStart
+\footnotesize{\item Thesis: \textit{The GNS Theorem and the Algebraic Description of Quantum Systems}, supervised by \href{https://nicolodrago.wixsite.com/mysite}{Prof. Nicolò Drago} %(30/30 cum laude)
+\item Honors student (Percorso di Approfondimento in Fisica - \href{https://corsi.unitn.it/it/fisica-laurea/studiare/percorso-di-approfondimento-fisica}{PAF})}
+%\item \textbf{Final Grade: 110/110 cum laude}
+\resumeItemListEnd
+
+
+\resumeSubHeadingListEnd
+\vspace{-6mm}
+\renewcommand{\entrytitlefont}{\bfseries\small} % roles (Outreach, Teaching): bold, same size
+
+\begin{comment}
+\section{\small{Research visits}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+\resumeEntry{Università degli Studi di Firenze}{11.2025}{Research visit (one week)}{Florence, Italy}
+\resumeItemListStart
+\footnotesize{\item Visit to Prof. Marko Simonović}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-6mm}
+\end{comment}
+
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\huge$\cdot$}}$} % original dots again for the sections below
+
+\sectiongap[6.0pt]
+\section{\small{Publications and preprints}}
+\vspace{-0.4mm}
+{\color{mygrey}\footnotesize\itshape \scriptsize{Authors are listed in alphabetical order.}}
+\resumeSubHeadingListStart
+\resumePaper{Two-loop matter power spectrum from FFTLog and kite integrals}{10.2026}
+  {P. Cappellazzi, J. M. Henn and M. Simonovi\'c}
+  {\href{https://arxiv.org/abs/2610.41914}{arXiv:2610.41914} [astro-ph.CO]}
+\resumeSubHeadingListEnd
+
+\sectiongap[-5.8pt]
+\section{\small{Talks and contributed seminars}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+\resumeTalk{Loop corrections in the Effective Field Theory of Large-Scale Structure}
+  {IMPRS Colloquium, Max Planck Institute for Physics}{11.2026}
+  {[\href{https://indico.mpp.mpg.de/event/12158/}{Link}]}
+\resumeTalk{An introduction to the Effective Field Theory of Large-Scale Structure}
+  {QFT Journal Club, Max Planck Institute for Physics}{01.2025}{}
+\resumeTalk{Entanglement in the language of C$^\ast$-algebras}
+  {Theoretical Quantum Computing Seminar, Ludwig-Maximilians-Universität München}{10.2024}{}
+\resumeSubHeadingListEnd
+
+\sectiongap[-16.2pt]
+\section{\small{Workshops, Schools and Conferences attended}}
+\vspace{-0.4mm}
+{\color{mygrey}\footnotesize\itshape \scriptsize{(G): Gong show presentation. \quad *: Scheduled.}}
+\vspace{2mm}
+\begin{itemize}[leftmargin=2.5ex,labelsep=1.5mm,itemsep=1.2mm,parsep=0pt,topsep=0pt,partopsep=0pt,label={\tiny\ding{228}}]
+\resumeWorkshop{Cosmological Connector Mid-Year Meeting}{10.2026}{MPI for Extraterrestrial Physics, Garching, Germany}{[\href{https://indico.mpp.mpg.de/event/12253/}{Link}]}
+\resumeWorkshop{UNIVERSE+ Annual Meeting 2026}{09.2026}{University of Cambridge, UK}{[\href{https://indico.mpp.mpg.de/event/11861/}{Link}]}
+\resumeWorkshop{UNIVERSE+ School: Exploring Positive Geometry}{\scriptsize{(G)}\hspace{0.5em}\footnotesize{04.2026}}{Les Houches School of Physics, France}{[\href{https://indico.mpp.mpg.de/event/11826/}{Link}]}
+\resumeWorkshop{Symbology@15}{\scriptsize{(G)}\hspace{0.5em}\footnotesize{12.2025}}{MPI for Physics, Garching, Germany}{[\href{https://indico.mpp.mpg.de/event/11294/overview}{Link}]}
+\resumeWorkshop{7th School of Analytic Computing in High Energy and Gravitational Physics}{10.2025}{Atrani, Italy}{[\href{https://indico.cern.ch/event/1514553/overview}{Link}]}
+\resumeWorkshop{Cosmological Connector Kick-off Meeting}{10.2025}{MPI for Physics, Garching, Germany}{[\href{https://indico.mpp.mpg.de/event/11456/}{Link}]}
+\resumeWorkshop{Cambridge-LMU Cosmology Meeting}{09.2025}{University Observatory Munich, Germany}{[\href{https://indico.physik.uni-muenchen.de/event/570/overview}{Link}]}
+%\resumeWorkshop[-- 07.2025]{UNIVERSE+ Online Seminar Series}{09.2024}{Online}{[\href{https://positive-geometry.com/events/online-seminars}{Link}]}
+\resumeWorkshop{Advanced School on Quantum Spacetime}{09.2024}{University of Warsaw, Poland}{[\href{https://quantum-spacetime.fuw.edu.pl}{Link}]}
+\resumeWorkshop{Winter School on Physics of the Cell - CellPhys@TN2}{01.2023}{Università degli Studi di Trento, Italy}{[\href{https://www.unitn.it/sites/default/files/2026-08/Past_editions_STP4IS_august_2026_0.pdf}{Link}]}
+\resumeSubHeadingListEnd
+
+\sectiongap[-0.6pt]
+\section{\small{Outreach}}
+\vspace{-0.4mm}
+\begingroup\renewcommand{\labelitemi}{\phantom{$\vcenter{\hbox{\tiny$\cdot$}}$}}% invisible bullet (keeps alignment)
+\resumeSubHeadingListStart
+  \resumeEntry[]
+     {Student Representative}{2024/25}
+      {}{LMU München, Germany}
+\vspace{-6mm}{\color{mygrey}
+\footnotesize{\item One of two elected student representatives for the Theoretical and Mathematical Physics (TMP) cohort. Responsibilities included representing students on the steering committee, supporting prospective and current students and organizing cohort events.}}
+\resumeSubHeadingListEnd\endgroup
+
+\sectiongap[-12.2pt]
+\section{\small{Teaching Experience}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumeEntry[WS 25/26]{Mathematical Methods for Physics (T.A.)}{WS 23/24}
+      {{\color{mygrey}\footnotesize Teaching Assistant to Prof. J. von Delft: weekly tutorials, grading of homework sheets and exams.}}{LMU München, Germany \,$\cdot$\, B.Sc. Physics, 1st semester}
+
+\resumeEntry[SS 23]{Calculus 2 \& 3 (T.A.)}{WS 22/23}
+      {{\color{mygrey}\footnotesize Teaching Assistant to Prof. V. Agostiniani: weekly tutorials.}}{University of Trento, Italy \,$\cdot$\, B.Sc. Physics, 2nd and 3rd semester}
+
+\resumeSubHeadingListEnd
+
+\sectiongap[-10.2pt]
+\section{\small{Selected Scolarships and Academic Awards}}
+\vspace{-0.4mm}
+\begingroup\renewcommand{\labelitemi}{\phantom{$\vcenter{\hbox{\tiny$\cdot$}}$}}% invisible bullet (keeps alignment)
+\resumeSubHeadingListStart
+
+\resumeProject
+  {\textbf{Albo Nazionale delle Eccellenze} - Ministero Italiano dell'Istruzione e del Merito}
+  {2019/20}
+  {{\color{mygrey}\footnotesize{High-school diploma award for outstanding performance.}}}{[\href{https://www.indire.it/eccellenze/}{Link}]}
+
+
+\resumeProject
+  {\textbf{Dote Scuola Merito (Scholarship)} - Regione Lombardia}{2019/20}
+  {\color{mygrey}\footnotesize{High-school diploma award for outstanding performance. Partial coverage of first year University fees.}}
+  {[\href{https://www.bandi.regione.lombardia.it/servizi/servizio/bandi/istruzione-formazione-lavoro/diritto-dovere-istruzione/dote-scuola-2020-merito-s-2019-2020-RLE12020011342}{Link}]}
+
+\resumeSubHeadingListEnd\endgroup
+
+\sectiongap[-10.2pt]
+\section{\small{Academic references}}
+\vspace{1.4mm}
+{\small IMPRS PhD Committee:}\par
+\vspace{1mm}
+\begin{itemize}[leftmargin=2.5ex,labelsep=1.5mm,itemsep=1.2mm,parsep=0pt,topsep=0pt,partopsep=0pt,label={\tiny\ding{228}}]
+\item {\small\bfseries\href{https://jmhenn.github.io}{Prof. Dr. Johannes M. Henn}}\\
+  {\footnotesize \textit{Director and Department Head}, Quantum Field Theory, Max Planck Institute for Physics}
+\item {\small\bfseries\href{https://www.professoren.tum.de/en/tancredi-lorenzo}{Prof. Dr. Lorenzo Tancredi}}\\
+  {\footnotesize \textit{Professor of Theoretical Particle Physics}, Technische Universität München}
+\end{itemize}
+
+\end{document}

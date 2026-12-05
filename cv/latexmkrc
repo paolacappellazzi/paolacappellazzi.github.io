@@ -1,0 +1,6 @@
+# Build with: `make cv` from the repo root (or `latexmk` inside cv/).
+# Aux files, the PDF and the SyncTeX file go to cv/build/ (gitignored); `make cv`
+# then copies the PDF to assets/CV.pdf, which is what the website serves.
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -synctex=1 %O %S';
+$out_dir = 'build';
