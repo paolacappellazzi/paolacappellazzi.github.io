@@ -55,7 +55,7 @@ element (`height: 100vh; overflow-y: auto; margin-left: 35%`), with `html, body 
 hidden }` so the page itself never scrolls &mdash; only the right pane does. This only applies
 above the 880px breakpoint (lowered from Strata's 980px so the layout stacks exactly when "Notes" in the
 sidebar nav would wrap onto a second line; "Personal" and "CV" may wrap before that); below it, the stacked-layout media query makes the sidebar a header on
-top (sticky, so only the nav line stays pinned while scrolling, via `sticky-header.js`) and `#content-scroll`
+top (once its nav scrolls out of view, `sticky-header.js` slides in a compact fixed bar with only the centered nav) and `#content-scroll`
 reverts to normal block flow (see the `@media screen and (max-width: 880px)` block in `main.css`).
 The breakpoint appears in three places that must stay in sync: that CSS block, the `medium` range in
 `assets/js/main.js` (it moves the footer in/out of the sidebar), and `assets/js/sticky-header.js`. **When adding a page**, wrap its `#main` + `#footer` in

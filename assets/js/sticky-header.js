@@ -1,11 +1,11 @@
 /*
- * Stacked (mobile / vertical) layout: keep only the nav bar
- * (Home — Research — Notes — Personal — CV) pinned to the top of the screen
- * while scrolling. The avatar, name and subtitle scroll away.
+ * Stacked (mobile / vertical) layout: once the header's nav
+ * (Home — Research — Notes — Personal — CV) has scrolled out of view, a compact
+ * fixed bar containing only that nav, centered, slides in at the top of the screen.
  *
- * The header is made `position: sticky` in CSS (max-width: 880px). Here we set
- * its `top` to a negative offset so that only the bottom part (the nav)
- * stays visible once everything above it has scrolled out of view.
+ * The bar is a copy of the header's <h5> nav, built here so the markup isn't
+ * duplicated on every page. It's only displayed in the stacked layout
+ * (max-width: 880px in main.css); the sidebar layout never shows it.
  */
 (function () {
 
@@ -15,25 +15,29 @@
 	if (!header || !nav)
 		return;
 
+	var bar = document.createElement('div');
+	bar.id = 'nav-bar';
+	bar.setAttribute('aria-hidden', 'true');
+	bar.appendChild(nav.cloneNode(true));
+
+	[].forEach.call(bar.querySelectorAll('a'), function (a) {
+		a.setAttribute('tabindex', '-1');
+	});
+
+	document.body.appendChild(bar);
+
 	function update() {
 
-		if (window.innerWidth > 880) {
-			header.style.top = '';
-			return;
-		}
+		var show = window.innerWidth <= 880 && nav.getBoundingClientRect().bottom < 0;
 
-		// Hide everything above the nav, leaving a little padding above it.
-		var hidden = nav.offsetTop - 14;
-
-		header.style.top = (-Math.max(hidden, 0)) + 'px';
+		bar.classList.toggle('visible', show);
 
 	}
 
+	window.addEventListener('scroll', update, { passive: true });
 	window.addEventListener('resize', update);
 	window.addEventListener('load', update);
-	document.addEventListener('DOMContentLoaded', update);
 
-	if (document.fonts && document.fonts.ready)
-		document.fonts.ready.then(update);
+	update();
 
 })();

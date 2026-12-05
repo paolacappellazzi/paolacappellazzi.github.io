@@ -2745,6 +2745,15 @@ input, select, textarea {
 				padding-left: 0;
 			}
 
+		/* Sidebar layout: copyright lines stacked, one per line, no separators */
+		#header #footer .copyright li {
+			border-left-width: 0;
+			display: block;
+			line-height: 1.9em;
+			margin-left: 0;
+			padding-left: 0;
+		}
+
 			#footer .copyright li a {
 				color: inherit;
 			}
@@ -3121,6 +3130,10 @@ input, select, textarea {
 
 	}
 
+#nav-bar {
+	display: none;
+}
+
 /* Medium (stacked layout): switches when the sidebar nav (Home — … — CV) would wrap, so keep in sync with `medium` in assets/js/main.js and sticky-header.js */
 
 	@media screen and (max-width: 880px) {
@@ -3144,16 +3157,58 @@ input, select, textarea {
 				background-position: top left, center center;
 				background-size: auto,		cover;
 				left: auto;
-				padding: 6em 4em 1.5em 4em;
-				position: -webkit-sticky;
-				position: sticky;
+				padding: 6em 4em;
+				position: relative;
 				text-align: center;
-				top: 0;
+				top: auto;
 				width: 100%;
 				display: block;
-				z-index: 100;
-				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 			}
+
+			/* Compact nav bar (built by assets/js/sticky-header.js): slides in at the top once the
+			   header's own nav has scrolled out of view */
+			#nav-bar {
+				display: block;
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 1000;
+				padding: 0.9em 1em;
+				background-color: #114f52;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+				text-align: center;
+				transform: translateY(-110%);
+				transition: transform 0.25s ease;
+			}
+
+				#nav-bar.visible {
+					transform: translateY(0);
+				}
+
+				#nav-bar h5 {
+					margin: 0;
+					color: #ffffff;
+				}
+
+				#nav-bar a {
+					color: #ffffff;
+					border-bottom: none;
+				}
+
+				#nav-bar a + a {
+					margin-left: 1.1em;
+				}
+
+				#nav-bar a:hover {
+					color: #b98939 !important;
+				}
+
+				#nav-bar a.current,
+				#nav-bar a.current:hover {
+					color: #b98939 !important;
+					border-bottom: solid 1px #b98939;
+				}
 
 				#header h1 {
 					font-size: 1.75em;
@@ -3268,7 +3323,7 @@ input, select, textarea {
 		/* Header */
 
 			#header {
-				padding: 2.25em 1.5em 1em 1.5em;
+				padding: 2.25em 1.5em;
 			}
 
 				#header h1 {
