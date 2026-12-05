@@ -3323,18 +3323,28 @@ input, select, textarea {
 				margin-bottom: 0.5em;
 			}
 
+			.card-grid a.card h3,
+			.card-grid a.card p {
+				color: #ffffff;
+				transition: color 0.2s ease-in-out;
+			}
+
 			.card-grid .card p:last-child {
 				margin-bottom: 0;
 			}
 
 		.card-grid a.card {
 			display: block;
-			color: inherit;
+			color: #ffffff;
 			border-bottom: none;
+			background: #b98939;
+			border-color: #b98939;
+			transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.25s ease, transform 0.25s ease;
 		}
 
 			.card-grid a.card:hover {
-				border-color: #c9974a;
+				background: #1d7576;
+				border-color: #1d7576;
 				transform: translateY(-4px);
 				box-shadow: 0 10px 24px rgba(17, 79, 82, 0.18);
 			}
