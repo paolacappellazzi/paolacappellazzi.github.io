@@ -40,11 +40,11 @@
 \setlength{\multicolsep}{0pt} 
 \pagestyle{fancy}
 \fancyhf{} % clear all header and footer fields
-\fancyfoot[C]{\footnotesize Last updated on \today. References, transcripts and certificates are available upon request.\\[0.3em]\thepage}
+\fancyfoot[C]{\raisebox{0pt}[0pt][0pt]{\parbox[b]{\textwidth}{\centering\footnotesize Last updated on \today. References, transcripts and certificates are available upon request.\\[0.3em]\thepage}}} % bottom-aligned box: the page number sits on the footskip line, the note above it
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 \geometry{left=1.5cm, top=1cm, right=1.5cm, bottom=1cm}
-\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+\setlength{\footskip}{13.6pt} % fancyhdr needs at least this much
 \setlength{\headwidth}{\textwidth} % header/footer as wide as the text, so centred fields are centred on the text block
 
 \usepackage[hidelinks]{hyperref}
