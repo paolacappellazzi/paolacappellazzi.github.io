@@ -1,5 +1,5 @@
 @import url("fontawesome-all.min.css");
-@import url("https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700&display=swap");
+@import url("https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,600,700&display=swap");
 
 /*
 	Strata by HTML5 UP
@@ -3445,11 +3445,84 @@ input, select, textarea {
 				box-shadow: 0 10px 24px rgba(17, 79, 82, 0.18);
 			}
 
+	/* Upcoming events: gold date tile on the left, title + place/link on the right */
+	ul.event-list {
+		margin: 0 0 2em 0;
+		padding: 0;
+		list-style: none;
+	}
+
+		ul.event-list li.event {
+			display: flex;
+			align-items: center;
+			gap: 1.25em;
+			padding: 0;
+			margin: 0 0 1.25em 0;
+		}
+
+		.event-date {
+			flex-shrink: 0;
+			width: 5.5em;
+			padding: 0.6em 0.4em;
+			border-radius: 0.5em;
+			background: #b98939;
+			color: #ffffff;
+			text-align: center;
+			line-height: 1.2;
+		}
+
+			.event-date span {
+				display: block;
+			}
+
+			.event-days {
+				font-size: 1.35em;
+				font-weight: 600;
+			}
+
+			.event-month {
+				font-size: 0.8em;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+			}
+
+			.event-year {
+				font-size: 0.75em;
+				opacity: 0.85;
+			}
+
+		.event-body b {
+			display: block;
+			color: #114f52;
+			font-weight: 600;
+			font-size: 1.1em;
+			line-height: 1.4;
+		}
+
+		.event-place {
+			display: block;
+			color: #7a8280;
+			font-size: 0.9em;
+			margin-top: 0.15em;
+		}
+
+			.event-place .icon {
+				margin-right: 0.3em;
+			}
+
+	/* body text in the intro, events note and contact sections: same dark colour as the headings (links keep their own colour) */
+	#about p,
+	#events p:not(.subtitle),
+	#contact p,
+	#contact ul.contact-list li {
+		color: #26302f;
+	}
+
 	/* short lead-in line under a section heading */
 	p.subtitle {
-		margin: -0.5em 0 1.5em 0;
+		margin: -1.6em 0 1.5em 0;
 		color: #7a8280;
-		font-style: italic;
+		/*font-style: italic;*/
 	}
 
 	.pill-list {
@@ -3606,6 +3679,12 @@ input, select, textarea {
 
 		.card-grid {
 			grid-template-columns: 1fr;
+		}
+
+		ul.event-list li.event {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.75em;
 		}
 
 		ul.timeline li {

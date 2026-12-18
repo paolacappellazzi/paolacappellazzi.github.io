@@ -44,7 +44,7 @@ on the homepage. The homepage's education teaser links to `cv.html`, not a separ
 
 All five pages share the same `<header id="header">` (avatar/name/subtitle/nav) and
 `<footer id="footer">` blocks &mdash; keep those two blocks in sync across pages if you edit one.
-The nav in the header is `Home — Research — Notes — Personal — CV`. On each page, the nav link for that page carries `class="current" aria-current="page"` (gold + underlined); the other links are white.
+The nav in the header is `Home, Research, CV, Notes, Personal` (links separated by space, no dashes). On each page, the nav link for that page carries `class="current" aria-current="page"` (gold + underlined); the other links are white.
 
 ## Layout mechanics
 
@@ -80,6 +80,12 @@ update the `src` on the `<img>` inside `.image.avatar` in the header block, on a
 
 **Add a note/resource**: in `notes.html`, add an `<li>` inside the relevant `.publication-card`'s
 `<ol>`, or add a new `<details>` block following the existing pattern for a new topic.
+
+**Add an upcoming event**: in `index.html` `#events`, copy the `<li class="event">` block inside
+`ul.event-list` (newest/soonest first). Fill the gold date tile (`.event-days` = day or day range,
+`.event-month`, `.event-year`; for a range across months use e.g. `28&ndash;2` / `Sep&ndash;Oct`),
+the bold title, and the place plus optional `event page` link. Remove events once they have passed
+(they stay in the CV's workshops list).
 
 **Add a publication**: once there are papers to list, add a `.publication-card` block to
 `research.html` following the pattern used on xavierkervyn.github.io/research.html and
