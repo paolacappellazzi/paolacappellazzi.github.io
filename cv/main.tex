@@ -143,23 +143,22 @@
     \vspace{-1mm}
 }
 
-% Workshop entry on one line: italic \small title, \scriptsize location, then the link; date on the right.
+% Workshop entry on one line: italic \small title, the link right after it, then the \scriptsize location; date on the right.
 % Optional argument: end date, shown on a second row. Args: title, date, location, link (may be empty)
 \newcommand{\resumeWorkshop}[5][]{
 \item
-    \begin{minipage}[t]{\dimexpr\linewidth-0.13\textwidth\relax}\raggedright {\small\textit{#2}}\hspace{0.6em}\mbox{\scriptsize #4\hspace{0.5em}#5}\end{minipage}%
+    \begin{minipage}[t]{\dimexpr\linewidth-0.13\textwidth\relax}\raggedright {\small\textit{#2}}\ifx\relax#5\relax\else\hspace{0.5em}{\scriptsize #5}\fi\hspace{0.6em}\mbox{\scriptsize #4}\end{minipage}%
     \begin{minipage}[t]{0.12\textwidth}\raggedleft\footnotesize #3\ifx\relax#1\relax\else\\ #1\fi\end{minipage}
 }
 
 % Talk entry: italic title (row 1), smaller venue line (row 2), dates on the right.
-% Args: title, venue, date (mm.yyyy), optional link text for row 2 on the right (may be empty)
+% Args: title, venue, date (mm.yyyy), optional link shown right after the title (may be empty)
 \newcommand{\resumeTalk}[4]{
-\vspace{1mm}\item[]
-    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        {\small\textit{#1}} & \footnotesize{#3} \\
-        \text{\scriptsize{#2}} & \footnotesize{#4} \\
+\item
+    \begin{tabular*}{\dimexpr\linewidth-0.01\textwidth\relax}[t]{l@{\extracolsep{\fill}}r}
+        {\small\textit{#1}\ifx\relax#4\relax\else\hspace{0.6em}{\scriptsize #4}\fi} & \footnotesize{#3} \\[-2.5pt]
+        \text{\scriptsize{#2}} & \\
     \end{tabular*}
-    \vspace{1mm}
 }
 
 \newcommand{\resumeProject}[4]{
@@ -215,7 +214,7 @@
 % gap ends up equal to \sectionspace. If you change what a section ends with (e.g. a different last entry
 % type), re-measure and adjust that section's argument.
 \titlespacing{\section}{0pt}{0pt}{10.8pt plus .2ex} % no built-in space above headings (\sectiongap provides it); same space below as before
-\newlength{\sectionspace}\setlength{\sectionspace}{22pt} % gap above every section heading: change this one number to space all sections
+\newlength{\sectionspace}\setlength{\sectionspace}{18pt} % gap above every section heading: change this one number to space all sections
 \newcommand{\sectiongap}[1][0pt]{\par\vspace{\dimexpr\sectionspace+#1\relax}}
 
 \begin{document}
@@ -335,22 +334,26 @@
 \sectiongap[-5.8pt]
 \section{\small{Talks and contributed seminars}}
 \vspace{-0.4mm}
-\resumeSubHeadingListStart
+{\color{mygrey}\footnotesize\itshape \scriptsize{$^\ast$: Scheduled.}}
+\begin{itemize}[leftmargin=2.5ex,labelsep=1.5mm,itemsep=2.2mm,parsep=0pt,topsep=0pt,partopsep=0pt,label={\tiny\ding{228}}]
+\resumeTalk{Two-loop matter power spectrum from FFTLog and kite integrals$^\ast$}
+  {pQCD Journal Club, ETH Zurich, Switzerland}{01.2027}{}
 \resumeTalk{Loop corrections in the Effective Field Theory of Large-Scale Structure}
-  {IMPRS Colloquium, Max Planck Institute for Physics}{11.2026}
+  {IMPRS Colloquium, Max Planck Institute for Physics, Munich, Germany}{11.2026}
   {[\href{https://indico.mpp.mpg.de/event/12158/}{Link}]}
 \resumeTalk{An introduction to the Effective Field Theory of Large-Scale Structure}
-  {QFT Journal Club, Max Planck Institute for Physics}{01.2025}{}
+  {QFT Journal Club, Max Planck Institute for Physics, Munich, Germany}{01.2025}{}
 \resumeTalk{Entanglement in the language of C$^\ast$-algebras}
-  {Theoretical Quantum Computing Seminar, Ludwig-Maximilians-Universität München}{10.2024}{}
-\resumeSubHeadingListEnd
+  {Theoretical Quantum Computing Seminar, Ludwig-Maximilians-Universität München, Munich, Germany}{10.2024}{}
+\end{itemize}
 
 \sectiongap[-16.2pt]
 \section{\small{Workshops, Schools and Conferences attended}}
 \vspace{-0.4mm}
-{\color{mygrey}\footnotesize\itshape \scriptsize{(G): Gong show presentation. \quad *: Scheduled.}}
+{\color{mygrey}\footnotesize\itshape \scriptsize{(G): Gong show presentation. \quad $^\ast$: Scheduled.}}
 \vspace{2mm}
-\begin{itemize}[leftmargin=2.5ex,labelsep=1.5mm,itemsep=1.2mm,parsep=0pt,topsep=0pt,partopsep=0pt,label={\tiny\ding{228}}]
+\begin{itemize}[leftmargin=2.5ex,labelsep=1.5mm,itemsep=2.2mm,parsep=0pt,topsep=0pt,partopsep=0pt,label={\tiny\ding{228}}]
+\resumeWorkshop{UNIVERSE+ Annual Meeting 2027}{05.2027}{Harnack House, Berlin, Germany$^\ast$}{}
 \resumeWorkshop{Cosmological Connector Mid-Year Meeting}{10.2026}{MPI for Extraterrestrial Physics, Garching, Germany}{[\href{https://indico.mpp.mpg.de/event/12253/}{Link}]}
 \resumeWorkshop{UNIVERSE+ Annual Meeting 2026}{09.2026}{University of Cambridge, UK}{[\href{https://indico.mpp.mpg.de/event/11861/}{Link}]}
 \resumeWorkshop{UNIVERSE+ School: Exploring Positive Geometry}{\scriptsize{(G)}\hspace{0.5em}\footnotesize{04.2026}}{Les Houches School of Physics, France}{[\href{https://indico.mpp.mpg.de/event/11826/}{Link}]}
