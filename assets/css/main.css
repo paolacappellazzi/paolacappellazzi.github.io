@@ -2701,6 +2701,17 @@ input, select, textarea {
 			color: rgba(255, 255, 255, 0.55);
 		}
 
+		/* INSPIRE has no Font Awesome glyph: draw the official "iN" mark with a CSS mask so it takes the icon colour */
+		#footer .icons a.inspire:before {
+			content: '';
+			width: 1.15em;
+			height: 0.95em;
+			vertical-align: -0.1em;
+			background-color: currentColor;
+			-webkit-mask: url("../../images/inspire-mark.svg") center / contain no-repeat;
+			mask: url("../../images/inspire-mark.svg") center / contain no-repeat;
+		}
+
 	.email-item {
 		display: inline-block;
 		position: relative;
@@ -3433,6 +3444,13 @@ input, select, textarea {
 				transform: translateY(-4px);
 				box-shadow: 0 10px 24px rgba(17, 79, 82, 0.18);
 			}
+
+	/* short lead-in line under a section heading */
+	p.subtitle {
+		margin: -0.5em 0 1.5em 0;
+		color: #7a8280;
+		font-style: italic;
+	}
 
 	.pill-list {
 		display: flex;

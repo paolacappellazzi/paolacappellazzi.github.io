@@ -143,26 +143,20 @@
     \vspace{-1mm}
 }
 
-% Semibold: the CV font (Palatino) has only regular and bold, so thicken the regular weight a little
-% by also stroking the glyph outlines (pdfTeX text render mode 2). Increase the line width for heavier.
-% pdfTeX/LuaTeX use \pdfliteral; XeTeX (dvipdfmx) needs \special{pdf:literal ...}. Same effect on all engines.
-\newcommand{\pdflit}[1]{\ifdefined\pdfliteral\pdfliteral direct{#1}\else\special{pdf:literal direct #1}\fi}
-\newcommand{\semibold}[1]{\leavevmode\pdflit{2 Tr 0.3 w 1 j 1 J}#1\pdflit{0 Tr}}
-
-% Workshop entry on one line: semibold \small title, \scriptsize location, then the link; date on the right.
+% Workshop entry on one line: italic \small title, \scriptsize location, then the link; date on the right.
 % Optional argument: end date, shown on a second row. Args: title, date, location, link (may be empty)
 \newcommand{\resumeWorkshop}[5][]{
 \item
-    \begin{minipage}[t]{\dimexpr\linewidth-0.13\textwidth\relax}\raggedright {\small\semibold{#2}}\hspace{0.6em}\mbox{\scriptsize #4\hspace{0.5em}#5}\end{minipage}%
+    \begin{minipage}[t]{\dimexpr\linewidth-0.13\textwidth\relax}\raggedright {\small\textit{#2}}\hspace{0.6em}\mbox{\scriptsize #4\hspace{0.5em}#5}\end{minipage}%
     \begin{minipage}[t]{0.12\textwidth}\raggedleft\footnotesize #3\ifx\relax#1\relax\else\\ #1\fi\end{minipage}
 }
 
-% Talk entry: bold title (row 1), smaller venue line (row 2), dates on the right.
+% Talk entry: italic title (row 1), smaller venue line (row 2), dates on the right.
 % Args: title, venue, date (mm.yyyy), optional link text for row 2 on the right (may be empty)
 \newcommand{\resumeTalk}[4]{
 \vspace{1mm}\item[]
     \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        {\small\semibold{#1}} & \footnotesize{#3} \\
+        {\small\textit{#1}} & \footnotesize{#3} \\
         \text{\scriptsize{#2}} & \footnotesize{#4} \\
     \end{tabular*}
     \vspace{1mm}
