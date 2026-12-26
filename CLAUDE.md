@@ -25,13 +25,22 @@ on the homepage. The homepage's education teaser links to `cv.html`, not a separ
 &mdash; education and CV are merged into one page (a CV naturally includes one's education).
 
 - `index.html` &mdash; home/overview, see above
-- `research.html` &mdash; research description (MathJax loaded via CDN for inline math); same
-  `header class="major"` / `h3` subsection pattern as Xavier's research page
+- `research.html` &mdash; overview paragraph (with the INSPIRE profile link), three topic buttons
+  (Cosmology, SYM amplitudes, Feynman integrals) that slide open a text panel below them
+  (`assets/js/research-topics.js`; without JS all panels just show), and an "In my spare time"
+  section with `.pill-list` pills (C*-algebraic approaches etc.). The panel texts are drafts written
+  from the CV, to be edited; MathJax is still loaded via CDN for inline math
 - `notes.html` &mdash; notes/resources as collapsible `<details><summary class="h2">...</summary>` blocks
   per topic, each containing `.publication-card` boxes with an `<ol>` of entries
-- `personal.html` &mdash; personal/non-academic page; currently a placeholder ("under construction")
-- `cv.html` &mdash; education list (`ul.clean-list`, under an `h3`), CV download button, and inline
-  PDF `<embed>`
+- `personal.html` &mdash; "Beyond physics", laid out from the owner's sketch: two columns (stacked on narrow
+  screens). Left: books lying flat in a pile on a shelf (plus a dashed, non-clickable "your
+  suggestion!" book on top); each book is a button that opens a `<dialog>` pop-up ("What it's
+  about" / "Why I like it", written in the HTML right below the shelf; `assets/js/book-dialogs.js`);
+  right: sports, starting with
+  hiking, with one cluster of overlapping, tilted snapshots. The photos are intentionally a bit crooked. Items marked "Placeholder"/placeholder images in the HTML (photos from `images/mountains-placeholder.svg` and
+  `images/photo-placeholder.svg`) are to be replaced with real content
+- `cv.html` &mdash; education list (`ul.clean-list`, under an `h3`), and a CV download button (no inline PDF
+  viewer, deliberately; the section id `cv-embed` is a leftover name)
 - `assets/css/main.css` &mdash; forked Strata stylesheet (accent color, fonts, and the
   `#content-scroll` layout rules are non-stock changes; everything else is unmodified template CSS)
 - `assets/js/`, `assets/webfonts/` &mdash; Strata template assets; custom changes: the `medium` breakpoint in

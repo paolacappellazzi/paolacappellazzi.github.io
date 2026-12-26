@@ -33,64 +33,79 @@
 			<div id="content-scroll">
 			<div id="main">
 
-				<!-- One -->
+				<!-- Overview + clickable topics -->
 					<section id="intro">
 						<header class="major">
 							<h2>Research</h2>
 						</header>
+						<!-- DRAFT intro: edit freely -->
+						<p>
+							My research interests are centered around <b>scattering amplitudes</b>, the quantities that tell us how likely particles are to turn into other particles when they collide. What I love about them is that they hide a surprisingly rich <b>mathematical structure</b>, which often makes them way simpler to compute than the Feynman diagrams behind them would suggest!
+						</p>
+						<p>
+							I enjoy both studying these mathematical properties and putting them to use in unexpected contexts, like <b>cosmology</b>. For example, very similar mathematical objects show up, and need to be computed, when we predict how matter clusters under gravity into the <b>large-scale structure</b> of the Universe.
+						</p>
 
-						<div class="card-grid">
+						<h3>What I work on</h3>
+						<p class="subtitle">Click a topic to read a bit more, or check out my <a href="https://inspirehep.net/authors/3221679" class="active">INSPIRE</a> :)</p>
 
-							<div class="card">
-								<h3>Current Interests</h3>
-								<p><em>Under construction.</em></p>
+						<div class="topic-buttons">
+							<button type="button" class="topic-button" data-target="topic-cosmology" aria-controls="topic-cosmology" aria-expanded="false">Cosmology</button>
+							<button type="button" class="topic-button" data-target="topic-sym" aria-controls="topic-sym" aria-expanded="false">SYM amplitudes</button>
+							<button type="button" class="topic-button" data-target="topic-multiloop" aria-controls="topic-multiloop" aria-expanded="false">Feynman integrals</button>
+						</div>
 
-								<!--
-								Broadly, scattering amplitudes and Feynman integrals, across two related directions:
-								<ul>
-									<li>
-										<b>cosmology &amp; EFT of Large-Scale Structure</b>: precision predictions for large-scale structure observables, in particular computing higher-loop corrections using techniques from the scattering amplitudes and Feynman integrals literature
-									</li>
-									<li>
-										<b>scattering amplitudes</b>: more formal aspects, especially positive geometries and the emerging framework of surfaceology
-									</li>
-								</ul>
-								-->
+						<!-- DRAFT texts: written from what is on the CV; edit freely. Each panel opens below the buttons. -->
+						<div class="topic-panels">
+
+							<div class="topic-panel" id="topic-cosmology">
+								<div class="topic-inner"><div class="topic-card">
+									<h4>Cosmology</h4>
+									<p>
+										Upcoming surveys will map the large-scale structure of the Universe with unprecedented precision, and making the most of them requires equally precise theoretical predictions. I work within the Effective Field Theory of Large-Scale Structure, computing higher-loop corrections to observables such as the matter power spectrum, and to the clustering of biased tracers like galaxies. The loop integrals that appear are close cousins of the ones in particle physics, so techniques from the scattering amplitudes literature carry over naturally. I am also interested in cosmological correlators.
+									</p>
+									<p>
+										<b>Recent work:</b> <i>Two-loop matter power spectrum from FFTLog and kite integrals</i>, with J. M. Henn and M. Simonovi&#263;, <a href="https://arxiv.org/abs/2610.41914" class="active">arXiv:2610.41914</a>.
+									</p>
+								</div></div>
 							</div>
 
-							<div class="card">
-								<h3>Master's Thesis</h3>
-								<p><em>Under construction.</em></p>
-								<!--
-								<p>
-									My Master's thesis, in the Quantum Field Theory group at the Max Planck Institute for Physics (supervised by Prof. Dr. Johannes Henn and Dr. Fabian Schmidt), is on the <b>two-loop matter power spectrum</b> within the EFT of Large-Scale Structure &mdash; working through the relevant loop integrals and their evaluation in this framework.
-								</p>
-								-->
+							<div class="topic-panel" id="topic-sym">
+								<div class="topic-inner"><div class="topic-card">
+									<h4>SYM amplitudes</h4>
+									<p>
+										$\mathcal{N}=4$ super Yang&ndash;Mills (SYM) theory is a close relative of quantum chromodynamics, the theory that describes the strong force. Its extra symmetries make its scattering amplitudes far simpler to compute, so it is an ideal place to discover new structures and to test new methods.
+									</p>
+									<p>
+										In particular, I work on the loop integrands of its amplitudes, the rational functions that are still to be integrated over the loop momenta. I study their <b>soft-collinear factorization</b> properties: how the integrands break up into simpler pieces when a loop momentum becomes soft (it carries very little energy) or collinear (it travels parallel) to one of the external particles. These limits control the infrared behaviour of the full amplitudes.
+									</p>
+								</div></div>
 							</div>
 
-							<div class="card">
-								<h3>PhD, starting autumn 2026</h3>
-								<p><em>Under construction.</em></p>
-								<!--
-								<p>
-									This autumn I will begin a PhD at the Max Planck Institute for Physics, supervised by Prof. Dr. Johannes Henn and co-supervised by Prof. Lorenzo Tancredi (TUM), moving towards the formal side of scattering amplitudes &mdash; specifically <b>positive geometries and surfaceology</b>.
-								</p>
-								-->
-							</div>
-
-							<div class="card">
-								<h3>Academic Journey</h3>
-								<p><em>Under construction.</em></p>
-								<!--
-								<ul>
-									<li>
-										My CV can be found <a href="cv.html" class="active">here</a>.
-									</li>
-								</ul>
-								-->
+							<div class="topic-panel" id="topic-multiloop">
+								<div class="topic-inner"><div class="topic-card">
+									<h4>Feynman integrals</h4>
+									<p>
+										Predictions at higher loop orders, whether for scattering amplitudes or for cosmological observables, boil down to evaluating Feynman integrals, which quickly become hard. I am interested in the techniques that make these computations possible, and in applying them across particle physics and cosmology, for instance to the &ldquo;kite&rdquo; integrals that show up in the two-loop matter power spectrum.
+									</p>
+								</div></div>
 							</div>
 
 						</div>
+					</section>
+
+				<!-- Spare-time interests -->
+					<section id="spare-time">
+						<h3>In my spare time</h3>
+						<p class="subtitle">
+							Although they are a bit further from the scope of my current projects, there are a few topics that I like to keep up with, or am trying to spend some time learning more about, and am always happy to discuss!
+						</p>
+						<p>
+							Among them are, for example, <b>observational cosmology</b>, <b>non-perturbative quantum field theory (QFT)</b> and <b>C<sup>*</sup>-algebraic approaches</b> to classical and quantum systems, particularly in the context of quantum computing and QFT in curved spacetimes. On the more mathy side, I am studying a little bit of <b>intersection theory</b>, and would love to understand a bit more about <b>higher Teichm&uuml;ller theory</b> :D
+						</p>
+						<p>
+							If you are interested, <a href="notes.html" class="active">here</a> I have collected the notes and resources that I have found particularly useful so far.
+						</p>
 					</section>
 
 			</div>
@@ -102,7 +117,7 @@
 						<li class="email-item"><a href="#" class="email-toggle icon solid fa-envelope"><span class="label">Email</span></a><span class="email-popup" hidden></span></li>
 						<li><a href="https://github.com/paolanocap" class="icon brands fa-github"><span class="label">Github</span></a></li>
 						<li><a href="https://www.linkedin.com/in/paola-cappellazzi" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-						<li><a href="https://inspirehep.net/authors/3227571" class="icon inspire"><span class="label">INSPIRE</span></a></li>
+						<li><a href="https://inspirehep.net/authors/3221679" class="icon inspire"><span class="label">INSPIRE</span></a></li>
 					</ul>
 					<ul class="copyright">
 						<li>&copy; Paola Cappellazzi</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
@@ -122,6 +137,7 @@
 			<script src="assets/js/main.js"></script>
 			<script src="assets/js/email-obfuscate.js"></script>
 			<script src="assets/js/sticky-header.js"></script>
+			<script src="assets/js/research-topics.js"></script>
 
 	</body>
 </html>

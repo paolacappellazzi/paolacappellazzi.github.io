@@ -1,5 +1,6 @@
 @import url("fontawesome-all.min.css");
 @import url("https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css?family=Caveat:500&display=swap");
 
 /*
 	Strata by HTML5 UP
@@ -2793,12 +2794,23 @@ input, select, textarea {
 	}
 
 		#main > section {
-			border-top: solid 2px #d9d5c9;
-			margin: 4em 0 0 0;
-			padding: 4em 0 0 0;
+			border-top: 0;
+			margin: 2.5em 0 0 0;
+			padding: 0;
 		}
 
-			#main > section:first-child {
+			/* section separator: short amber bar above every section but the first */
+			#main > section:not(:first-of-type)::before {
+				content: "";
+				display: block;
+				width: 3em;
+				height: 3px;
+				border-radius: 2px;
+				background: #c9974a;
+				margin: 0 0 1.5em 0;
+			}
+
+			#main > section:first-of-type {
 				border-top: 0;
 				margin-top: 0;
 				padding-top: 0;
@@ -3354,9 +3366,13 @@ input, select, textarea {
 			}
 
 				#main > section {
-					margin: 2.25em 0 0 0;
-					padding: 2.25em 0 0 0;
+					margin: 1.5em 0 0 0;
+					padding: 0;
 				}
+
+					#main > section:not(:first-of-type)::before {
+						margin-bottom: 1em;
+					}
 
 		/* Poptrox */
 
@@ -3525,6 +3541,23 @@ input, select, textarea {
 		/*font-style: italic;*/
 	}
 
+		/* the same look wherever it appears: win over the per-section text colours and the header p sizing,
+		   and keep the gap to the heading equal for h2 (-1.6em), h3 and the big header.major h2 */
+		#main p.subtitle {
+			color: #7a8280;
+			font-size: 1em;
+			line-height: inherit;
+		}
+
+		#main h3 + p.subtitle {
+			margin-top: -1.35em;
+		}
+
+		#main header.major h2 + p.subtitle,
+		#main header.major + p.subtitle {
+			margin-top: -2.1em;
+		}
+
 	.pill-list {
 		display: flex;
 		flex-wrap: wrap;
@@ -3654,8 +3687,8 @@ input, select, textarea {
 
 	/* tighter gap between "At a glance" and "Full CV" on the CV page */
 	#main > section#cv-embed {
-		margin-top: 0.5em;
-		padding-top: 2em;
+		margin-top: 1em;
+		padding-top: 0;
 	}
 
 		#education ul.timeline {
@@ -3663,10 +3696,6 @@ input, select, textarea {
 		}
 
 		/* tighter spacing inside the Full CV block */
-		#cv-embed h3 {
-			margin-bottom: 0.5em;
-		}
-
 		#cv-embed p {
 			margin-bottom: 1em;
 		}
@@ -3710,3 +3739,475 @@ input, select, textarea {
 		}
 
 	}
+
+
+/* ===== Personal page (custom): sketch layout, books left, sports right ===== */
+
+	#personal p {
+		color: #26302f;
+	}
+
+	/* two columns when there is room (container query on the grid), one column otherwise */
+	.personal-grid {
+		container-type: inline-size;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 2.5em;
+		align-items: start;
+	}
+
+	@container (max-width: 31em) {
+		.personal-col + .personal-col {
+			margin-top: 1em;
+		}
+	}
+
+	/* stacked (vertical-screen) layout: one column */
+	@media screen and (max-width: 880px) {
+		.personal-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* a couple of sentences of context at the top of each column (instead of section titles) */
+	#personal p.context {
+		margin: 1.4em 0 1.2em 0;
+	}
+
+	/* handwritten bits */
+	#personal p.hand,
+	.snap figcaption {
+		font-family: 'Caveat', 'Roboto Condensed', cursive;
+		font-weight: 500;
+	}
+
+	#personal p.hand {
+		margin: 0 0 0.8em 0;
+		color: #114f52;
+		font-size: 1.55em;
+		line-height: 1.15;
+	}
+
+	/* masking tape */
+	.snap:before {
+		content: '';
+		position: absolute;
+		top: -0.55em;
+		left: 50%;
+		width: 3.4em;
+		height: 1.15em;
+		margin-left: -1.7em;
+		background: rgba(201, 151, 74, 0.45);
+		transform: rotate(-3deg);
+		pointer-events: none;
+	}
+
+	/* --- Books: lying flat on a shelf; each one is a button that opens a pop-up --- */
+
+	/* the pile sits on a wooden shelf (the board is the bottom border) */
+	.book-stack {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 0.4em 0.9em 0 0.9em;
+		border-bottom: 0.6em solid #d9c3a0;
+		box-shadow: 0 0.55em 0.5em -0.35em rgba(0, 0, 0, 0.22);
+	}
+
+		.book {
+			-webkit-appearance: none;
+			appearance: none;
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 0.6em;
+			width: var(--w, 13em);
+			max-width: 100%;
+			height: var(--h, 2.9em);
+			margin: 0 0 0 var(--x, 0);
+			padding: 0 2.2em 0 1em;
+			border: 0;
+			border-radius: 0.25em;
+			background: var(--c, #1d7576);
+			background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.14));
+			box-shadow: 0 0.2em 0.4em rgba(0, 0, 0, 0.22);
+			color: #ffffff;
+			font-family: inherit;
+			font-size: 1em;
+			line-height: 1.2;
+			text-align: left;
+			white-space: nowrap;
+			overflow: hidden;
+			transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.2s ease;
+		}
+
+			button.book {
+				cursor: pointer;
+			}
+
+			/* hover: the book slides out of the pile, like pulling it off the shelf */
+			button.book:hover,
+			button.book:focus-visible {
+				transform: translateX(0.8em);
+				box-shadow: 0.35em 0.45em 0.9em rgba(0, 0, 0, 0.3);
+				filter: brightness(1.08);
+				outline: none;
+			}
+
+			.book b {
+				color: #ffffff;
+				font-size: 0.9em;
+				font-weight: 600;
+			}
+
+			.book span {
+				font-size: 0.72em;
+				opacity: 0.85;
+			}
+
+			/* two thin bands near the spine end */
+			.book:before,
+			.book:after {
+				content: '';
+				position: absolute;
+				top: 0.4em;
+				bottom: 0.4em;
+				width: 2px;
+				background: rgba(255, 255, 255, 0.35);
+			}
+
+			.book:before { right: 0.8em; }
+			.book:after { right: 1.15em; }
+
+		/* the empty slot on top of the pile: not a button, just a hint */
+		.book.book-ghost {
+			justify-content: center;
+			padding: 0 1em;
+			background: none;
+			border: 2px dashed #c9b89b;
+			box-shadow: none;
+		}
+
+			.book.book-ghost:before,
+			.book.book-ghost:after {
+				display: none;
+			}
+
+			.book.book-ghost b {
+				color: #9a8f7a;
+				font-family: 'Caveat', 'Roboto Condensed', cursive;
+				font-size: 1.3em;
+				font-weight: 500;
+			}
+
+	/* vertical screens: the books stand upright on the shelf, like spines, instead of lying in a pile.
+	   Their length (--w) becomes the height and their thickness (--h) the width. */
+	@media screen and (max-width: 880px) {
+
+		.book-stack {
+			flex-direction: row;
+			align-items: flex-end;
+			gap: 0.3em;
+		}
+
+			.book {
+				flex-direction: column;
+				align-items: flex-start;
+				justify-content: center;
+				gap: 0.1em;
+				width: calc(var(--h, 2.9em) * 1.2);
+				max-width: none;
+				height: calc(var(--w, 13em) * 0.9);
+				margin: 0;
+				padding: 0.9em 0 2em 0;
+				border-radius: 0.25em 0.25em 0 0;
+				writing-mode: vertical-rl;
+			}
+
+				/* the two bands move to the bottom of the spine */
+				.book:before,
+				.book:after {
+					top: auto;
+					left: 0.45em;
+					right: 0.45em;
+					width: auto;
+					height: 2px;
+				}
+
+				.book:before { bottom: 0.8em; right: 0.45em; }
+				.book:after { bottom: 1.15em; right: 0.45em; }
+
+				button.book:hover,
+				button.book:focus-visible {
+					transform: translateY(-0.6em);
+				}
+
+			.book.book-ghost {
+				order: 99;
+				align-items: center;
+				padding: 0.9em 0;
+				border-bottom: 0;
+				border-radius: 0.25em 0.25em 0 0;
+			}
+
+	}
+
+	/* --- Book pop-ups --- */
+
+	.book-dialog {
+		width: 30em;
+		max-width: 92vw;
+		max-height: 85vh;
+		padding: 0;
+		border: 0;
+		border-radius: 0.8em;
+		background: #fffdf8;
+		box-shadow: 0 1.5em 3em rgba(0, 0, 0, 0.35);
+		color: #26302f;
+		overflow: auto;
+	}
+
+		.book-dialog[open] {
+			animation: book-dialog-in 0.25s ease;
+		}
+
+		.book-dialog::backdrop {
+			background: rgba(17, 30, 30, 0.55);
+		}
+
+		@keyframes book-dialog-in {
+			from { opacity: 0; transform: translateY(0.8em) scale(0.97); }
+			to { opacity: 1; transform: none; }
+		}
+
+		.dialog-head {
+			position: relative;
+			padding: 1.2em 3.2em 1em 1.6em;
+			background: var(--c, #1d7576);
+			background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.12));
+			color: #ffffff;
+		}
+
+			.dialog-head h4 {
+				margin: 0;
+				color: #ffffff;
+				font-size: 1.3em;
+				font-weight: 600;
+			}
+
+			.dialog-head p {
+				margin: 0;
+				color: rgba(255, 255, 255, 0.85);
+				font-size: 0.9em;
+				font-style: italic;
+			}
+
+			.dialog-close {
+				-webkit-appearance: none;
+				appearance: none;
+				position: absolute;
+				top: 0.6em;
+				right: 0.7em;
+				width: 1.7em;
+				height: 1.7em;
+				margin: 0;
+				padding: 0;
+				border: 0;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, 0.18);
+				color: #ffffff;
+				cursor: pointer;
+				font-family: inherit;
+				font-size: 1.2em;
+				line-height: 1.7em;
+				text-align: center;
+				transition: background-color 0.2s ease;
+			}
+
+				.dialog-close:hover,
+				.dialog-close:focus-visible {
+					background: rgba(255, 255, 255, 0.35);
+					outline: none;
+				}
+
+		.dialog-body {
+			padding: 1.2em 1.6em 0.4em 1.6em;
+		}
+
+			.dialog-body h5 {
+				margin: 0 0 0.3em 0;
+				color: #114f52;
+				font-size: 0.95em;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+			}
+
+			.dialog-body p {
+				margin: 0 0 1.2em 0;
+				color: #26302f;
+			}
+
+			.dialog-body p.credit {
+				margin: -0.8em 0 1.2em 0;
+				color: #7a8280;
+				font-size: 0.78em;
+			}
+
+			.dialog-body .placeholder {
+				color: #7a8280;
+				font-style: italic;
+			}
+
+	/* --- Sports: overlapping snapshots, deliberately off-grid --- */
+
+	.cluster {
+		position: relative;
+		width: 100%;
+		max-width: 15.3em;
+		height: 15.6em;
+		margin: 0.6em auto 1.8em auto;
+	}
+
+		.snap {
+			position: absolute;
+			top: var(--y, 0);
+			left: var(--x, 0);
+			width: 8.6em;
+			margin: 0;
+			padding: 0.5em 0.5em 0 0.5em;
+			background: #ffffff;
+			box-shadow: 0 0.45em 1.1em rgba(0, 0, 0, 0.22);
+			transform: rotate(var(--r, 0deg));
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+			.snap:nth-child(1) { z-index: 3; }
+			.snap:nth-child(2) { z-index: 2; }
+			.snap:nth-child(3) { z-index: 1; }
+
+			.snap:hover {
+				z-index: 5;
+				transform: rotate(0deg) scale(1.05);
+				box-shadow: 0 0.8em 1.5em rgba(0, 0, 0, 0.25);
+			}
+
+			.snap img {
+				display: block;
+				width: 100%;
+				aspect-ratio: 4 / 3;
+				object-fit: cover;
+			}
+
+			.snap figcaption {
+				padding: 0.3em 0 0.4em 0;
+				color: #26302f;
+				font-size: 1.05em;
+				line-height: 1.1;
+				text-align: center;
+			}
+
+
+/* ===== Research page (custom): topic buttons that slide a panel open ===== */
+
+	.topic-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8em;
+		margin: 0 0 1.2em 0;
+	}
+
+		.topic-button {
+			-webkit-appearance: none;
+			appearance: none;
+			margin: 0;
+			padding: 0.7em 1.3em;
+			border: 0;
+			border-radius: 0.35em;
+			background: #b98939;
+			color: #ffffff;
+			cursor: pointer;
+			font-family: inherit;
+			font-size: 0.95em;
+			font-weight: 400;
+			line-height: 1.3;
+			text-align: left;
+			transition: background-color 0.2s ease-in-out, transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+			.topic-button:after {
+				content: '\25BE';
+				display: inline-block;
+				margin-left: 0.6em;
+				transition: transform 0.25s ease;
+			}
+
+			.topic-button:hover,
+			.topic-button:focus-visible {
+				background: #1d7576;
+				transform: translateY(-4px);
+				box-shadow: 0 10px 24px rgba(17, 79, 82, 0.18);
+				outline: none;
+			}
+
+			.topic-button[aria-expanded="true"] {
+				background: #1d7576;
+			}
+
+			.topic-button[aria-expanded="true"]:after {
+				transform: rotate(180deg);
+			}
+
+	.topic-panels {
+		margin: 0 0 1em 0;
+	}
+
+		/* slide down: animate the grid row from 0fr to 1fr */
+		.topic-panel {
+			display: grid;
+			grid-template-rows: 1fr;
+		}
+
+		html.js .topic-panel {
+			grid-template-rows: 0fr;
+			visibility: hidden;
+			transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+		}
+
+		html.js .topic-panel.open {
+			grid-template-rows: 1fr;
+			visibility: visible;
+			transition: grid-template-rows 0.35s ease, visibility 0s;
+		}
+
+			.topic-inner {
+				min-height: 0;
+				overflow: hidden;
+			}
+
+			.topic-card {
+				margin-top: 0.4em;
+				padding: 1.2em 1.6em 0.4em 1.6em;
+				border: solid 1px #d9d5c9;
+				border-left: solid 5px #b98939;
+				border-radius: 0.75em;
+				background: rgba(255, 253, 248, 0.6);
+			}
+
+				.topic-card .placeholder {
+					color: #7a8280;
+					font-style: italic;
+				}
+
+				.topic-card h4 {
+					margin: 0 0 0.5em 0;
+					color: #114f52;
+					font-size: 1.15em;
+					font-weight: 600;
+				}
+
+	#intro p,
+	#spare-time p {
+		color: #26302f;
+	}
+
